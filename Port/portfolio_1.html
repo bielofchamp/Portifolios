@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gabriel Rossi — Programador & Designer</title>
+  <style>
+    :root{
+      --bg:#0b0710;
+      --card:#111;
+      --accent:#ff5a1a;
+      --accent-2:#ffdd57;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.03);
+      --maxw:1100px;
+      --radius:18px;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:var(--font-sans);background:linear-gradient(180deg,#05030b 0%, #0b0710 60%);color:#e9e6e6}
+    .wrap{max-width:var(--maxw);margin:40px auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;gap:20px}
+    .logo{display:flex;align-items:center;gap:14px}
+    .shield{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,var(--accent),#ff0033);box-shadow:0 8px 30px rgba(255,90,26,0.15);display:grid;place-items:center;color:white;font-weight:700;font-size:22px}
+    h1{margin:0;font-size:28px;letter-spacing:0.6px}
+    p.lead{margin:0.15rem 0 0;color:#ffdcb3}
+
+    /* Fire & dragon animated background */
+    .hero{position:relative;margin-top:18px;padding:28px;border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,90,26,0.05),transparent);overflow:hidden}
+    .hero .flames{position:absolute;inset:0;pointer-events:none}
+    .flame{position:absolute;bottom:-10%;left:20%;width:300px;height:300px;opacity:0.18;filter:blur(22px);transform:rotate(-12deg);background:radial-gradient(circle at 50% 60%, rgba(255,180,60,0.8), rgba(255,40,0,0.2) 40%, transparent 60%);animation:float 6s ease-in-out infinite}
+    .flame.f2{left:60%;width:380px;height:380px;opacity:0.12;animation-duration:7s}
+    @keyframes float{0%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(6deg)}100%{transform:translateY(0) rotate(-8deg)}}
+
+    /* Dragon icon (SVG inline) */
+    .dragon{position:absolute;right:8px;top:8px;width:180px;opacity:0.12;filter:drop-shadow(0 10px 30px rgba(0,0,0,.8));transform-origin:center;animation:dragon-sway 8s ease-in-out infinite}
+    @keyframes dragon-sway{0%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}100%{transform:translateY(0) rotate(-6deg)}}
+
+    /* Sections */
+    section{margin-top:22px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg,var(--glass),var(--glass-2));padding:16px;border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(2,2,8,0.6)}
+    .card h3{margin:0 0 8px}
+    .project-img{height:140px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#1b1a25 0%, #2a0b0b 100%);display:grid;place-items:center;color:#ffdcb3;font-weight:700}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.04);font-size:12px}
+
+    /* Gallery */
+    .gallery{display:flex;gap:12px;flex-wrap:wrap}
+    .thumb{width:calc(33.333% - 8px);min-width:140px;border-radius:10px;overflow:hidden;padding:12px;background:linear-gradient(180deg,#1b1220, #2a1111);}
+
+    /* About & contact */
+    .about{display:flex;gap:18px;align-items:center}
+    .about img{width:120px;border-radius:12px}
+
+    /* Footer / CTA */
+    .cta{display:flex;gap:12px;align-items:center}
+    .btn{padding:10px 14px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ff0033);border:none;color:white;font-weight:700;cursor:pointer}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#ffdcb3}
+
+    /* Responsive */
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.thumb{width:48%}}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}.thumb{width:100%}.dragon{display:none}.logo{gap:10px}}
+
+    /* small code block */
+    pre{background:#07060b;padding:12px;border-radius:10px;color:#ffdcb3;overflow:auto}
+
+    /* playful stroke under title */
+    .title-deco{height:6px;width:160px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;margin-top:10px}
+
+    /* contact form small */
+    form{display:grid;gap:8px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    textarea{min-height:90px}
+
+    /* mini terminal look */
+    .term{background:#05040a;padding:10px;border-radius:8px;font-family:monospace;font-size:13px}
+
+  </style>
+</head>
+<body>
+
+    <iframe src="menu.html" title="Menu" height="50px" width="100%" top="0px" frameborder="0"></iframe>
+
+
+
+
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="shield">GR</div>
+        <div>
+          <h1>Gabriel Rossi</h1>
+          <p class="lead">Programador & Designer Digital — soluções criativas com atitude</p>
+          <div class="title-deco"></div>
+        </div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div class="badge">16 anos • Estudante em tempo integral</div>
+        <div style="margin-top:8px;font-size:13px;color:#ffdcb3">Disponível para freelas noturnos e finais de semana</div>
+      </div>
+    </header>
+
+    <div class="hero card">
+      <div class="flames">
+        <div class="flame"></div>
+        <div class="flame f2"></div>
+      </div>
+
+      <!-- dragon SVG -->
+      <svg class="dragon" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#ff7a3a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M80 300 C 160 220, 280 200, 360 150 C420 120, 520 110, 560 60" opacity="0.9"/>
+          <path d="M560 60 C 540 100, 500 120, 440 130 C380 140, 340 160, 300 190" opacity="0.7"/>
+        </g>
+      </svg>
+
+      <div style="display:flex;gap:18px;align-items:center">
+        <div>
+          <h2 style="margin:0">Crio sites e artes que chamam atenção</h2>
+          <p style="margin:6px 0 0;color:#ffdcb3">Design no Canva • HTML/CSS/JS • Automação simples em Python</p>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          <div class="badge">Radical • Criativo • Rápido</div>
+          <div style="margin-top:8px;color:#ffdcb3">Preços justos para quem estuda como você</div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h3>Projetos — Programação</h3>
+      <div class="grid">
+        <div class="card">
+          <h3>Bot de Pedidos (Python)</h3>
+          <div class="project-img">BOT DE PEDIDOS<small style="display:block;font-size:12px;color:#ffdcb3;opacity:.9">Automatiza pedido do WhatsApp para planilha</small></div>
+          <p>Script em Python que lê mensagens e organiza um CSV com nome, pedido e preço. Ideal para lanchonetes.</p>
+          <div class="term">Stack: Python • pandas • Google Sheets</div>
+        </div>
+
+        <div class="card">
+          <h3>Site Cafeteria (HTML/CSS)</h3>
+          <div class="project-img">CAFETERIA
+            <small style="display:block;font-size:12px;color:#ffdcb3;opacity:.9">Layout responsivo com menu interativo</small>
+          </div>
+          <p>Site estático responsivo com menu, galeria e formulário de contato. Fácil de publicar no GitHub Pages.</p>
+          <div class="term">Stack: HTML • CSS • JS</div>
+        </div>
+
+        <div class="card">
+          <h3>Organizador de Estudos</h3>
+          <div class="project-img">STUDY APP
+            <small style="display:block;font-size:12px;color:#ffdcb3;opacity:.9">Mini-app para cronograma de estudos</small>
+          </div>
+          <p>Single page app que cria tarefas, timer pomodoro e exporta CSV. Ótimo pra estudantes com pouco tempo.</p>
+          <div class="term">Stack: JavaScript • LocalStorage</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Design — Trabalhos no Canva</h3>
+      <div class="gallery" style="margin-top:12px">
+        <div class="thumb card">
+          <strong>Cardápio — Pizzaria Flame</strong>
+          <p style="margin:8px 0 0">Design limpo, legível e com chamada para delivery.</p>
+        </div>
+        <div class="thumb card">
+          <strong>Post Instagram — Barbearia</strong>
+          <p style="margin:8px 0 0">Arte que destaca promoções e agendamento.</p>
+        </div>
+        <div class="thumb card">
+          <strong>Capa de Trabalho — Português</strong>
+          <p style="margin:8px 0 0">Capa bonita pra entregar no colégio.</p>
+        </div>
+        <div class="thumb card">
+          <strong>Kit Social Media</strong>
+          <p style="margin:8px 0 0">4 posts e 2 stories prontos para uso.</p>
+        </div>
+        <div class="thumb card">
+          <strong>Template de CV</strong>
+          <p style="margin:8px 0 0">Currículo moderno para estudantes.</p>
+        </div>
+        <div class="thumb card">
+          <strong>Planner Semanal</strong>
+          <p style="margin:8px 0 0">Planner que ajuda a organizar estudos e treinos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Sobre mim</h3>
+      <div class="about card" style="padding:18px">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><rect width='100%' height='100%' rx='14' fill='%23201a26'/><text x='50%' y='50%' fill='%23ffdcb3' font-size='36' font-family='Arial' text-anchor='middle' dominant-baseline='central'>GR</text></svg>" alt="avatar">
+        <div>
+          <p>Olá! Eu sou o Gabriel — tenho 16 anos, estudo em período integral e crio soluções digitais à noite. Gosto de unir estética e funcionalidade: um site bonito precisa também funcionar bem.</p>
+          <p style="margin:8px 0 0"><strong>Disponibilidade:</strong> noites e finais de semana. <strong>Preço inicial:</strong> a partir de R$30 por arte; R$80 por site simples.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="contactScroll()">Contratar</button>
+            <button class="btn ghost" onclick="downloadDemo()">Baixar demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h3>Contato</h3>
+      <div class="card" style="display:flex;gap:12px;flex-direction:column;padding:20px">
+        <form onsubmit="sendMessage(event)">
+          <input id="name" placeholder="Seu nome" required>
+          <input id="email" placeholder="Seu e-mail ou WhatsApp" required>
+          <textarea id="msg" placeholder="O que você precisa?"></textarea>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn" type="submit">Enviar mensagem</button>
+            <button type="button" class="btn ghost" onclick="copyWhats()">Copiar meu Whats</button>
+          </div>
+        </form>
+        <div style="margin-top:8px;color:#ffdcb3">Ou me chama direto no WhatsApp: <strong id="wh">(xx) 9xxxx-xxxx</strong></div>
+      </div>
+    </section>
+
+    <footer style="margin-top:22px;opacity:0.8;text-align:center;color:#ffdcb3">Feito por Gabriel Rossi • Template pronto para editar</footer>
+  </div>
+
+  <script>
+    function contactScroll(){
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    }
+    function downloadDemo(){
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob([html],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'portfolio_gabriel_rossi_demo.html'; a.click();
+      URL.revokeObjectURL(url);
+    }
+    function sendMessage(e){
+      e.preventDefault();
+      alert('Mensagem simulada enviada — substitua pelo seu e-mail/WhatsApp real nas configurações.');
+    }
+    function copyWhats(){
+      const txt = '(xx) 9xxxx-xxxx';
+      navigator.clipboard?.writeText(txt).then(()=>alert('Whats copiado!')); 
+    }
+  </script>
+</body>
+</html>
